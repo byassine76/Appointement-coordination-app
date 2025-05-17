@@ -14,7 +14,7 @@ const DB_URL = 'mongodb://mongo:27017';
 const DB_NAME = 'appointments';
 let db;
 
-// Connect to MongoDB
+//------------------------------------------------------------------------//
 MongoClient.connect(DB_URL, { useUnifiedTopology: true }).then(client => {
   db = client.db(DB_NAME);
   console.log('Connected to MongoDB');
@@ -22,12 +22,13 @@ MongoClient.connect(DB_URL, { useUnifiedTopology: true }).then(client => {
 
 const VIEWS_DIR = path.join(__dirname, 'views');
 
-// GET: Create page
+//---------------------------------------------------------------------//
 app.get('/', (req, res) => {
   res.sendFile(path.join(VIEWS_DIR, 'create.html'));
 });
 
-// POST: Create new appointment
+//----------------------------------------------------------------------//
+
 app.post('/create', async (req, res) => {
   const { title, option1, option2, option3 } = req.body;
   const result = await db.collection('appointments').insertOne({
@@ -36,7 +37,8 @@ app.post('/create', async (req, res) => {
   res.redirect(`/reply/${result.insertedId}`);
 });
 
-// GET: Reply page
+//------------------------------------------------------------------------//
+
 const fs = require('fs');
 
 app.get('/reply/:id', async (req, res) => {
