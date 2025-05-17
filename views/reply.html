@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Reply to Appointment Coordination</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <h1>Reply to: {{title}}</h1>
+
+  <form action="/reply/{{id}}" method="POST">
+    <p>Please select all time slots that work for you:</p>
+
+    <input type="checkbox" name="responses" value="{{option1}}"> {{option1}}<br>
+    <input type="checkbox" name="responses" value="{{option2}}"> {{option2}}<br>
+    <input type="checkbox" name="responses" value="{{option3}}"> {{option3}}<br>
+
+
+    <label>Your name:</label><br>
+    <input type="text" name="name" required><br><br>
+
+    <input type="submit" value="Submit Response">
+  </form>
+</body>
+</html>

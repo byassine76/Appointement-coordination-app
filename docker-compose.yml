@@ -1,0 +1,55 @@
+version: "3.9"
+
+services:
+  db:
+    build:
+      context: .
+      dockerfile: Dockerfile.mongo
+    container_name: mongo
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - internal
+    ports:
+      - "127.0.0.1:27017:27017" # accessible only from localhost
+
+  web1:
+    build:
+      context: .
+      dockerfile: Dockerfile.node
+    container_name: web1
+    networks:
+      - internal
+    environment:
+      - DB_HOST=mongo
+
+  web2:
+    build:
+      context: .
+      dockerfile: Dockerfile.node
+    container_name: web2
+    networks:
+      - internal
+    environment:
+      - DB_HOST=mongo
+
+  lb:
+    build:
+      context: .
+      dockerfile: Dockerfile.haproxy
+    container_name: haproxy
+    ports:
+      - "80:80"
+    depends_on:
+      - web1
+      - web2
+    networks:
+      - frontend
+      - internal
+
+volumes:
+  mongo_data:
+
+networks:
+  frontend:
+  internal:

@@ -1,0 +1,17 @@
+{
+  "name": "appointment-coordination",
+  "version": "1.0.0",
+  "description": "A simple appointment coordination app for Cloud Computing 2025",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "keywords": [],
+  "author": "Yassine",
+  "license": "MIT",
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "express": "^4.18.2",
+    "mongodb": "^6.5.0"
+  }
+}

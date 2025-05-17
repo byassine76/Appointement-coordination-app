@@ -1,0 +1,18 @@
+# Dockerfile.mongo
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt update && \
+    apt install -y gnupg curl && \
+    curl -fsSL https://pgp.mongodb.com/server-6.0.asc | gpg --dearmor -o /usr/share/keyrings/mongodb.gpg && \
+    echo "deb [ arch=amd64 signed-by=/usr/share/keyrings/mongodb.gpg ] https://repo.mongodb.org/apt/ubuntu jammy/mongodb-org/6.0 multiverse" | tee /etc/apt/sources.list.d/mongodb-org.list && \
+    apt update && \
+    apt install -y mongodb-org
+
+RUN mkdir -p /data/db
+
+VOLUME ["/data/db"]
+
+EXPOSE 27017
+CMD ["mongod", "--bind_ip_all"]

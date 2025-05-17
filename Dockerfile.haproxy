@@ -1,0 +1,11 @@
+# Dockerfile.haproxy
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt update && apt install -y haproxy
+
+COPY haproxy.cfg /etc/haproxy/haproxy.cfg
+
+EXPOSE 80
+CMD ["haproxy", "-f", "/etc/haproxy/haproxy.cfg"]

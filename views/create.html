@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Appointment Coordination</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <h1>Create An Appointment</h1>
+  <form action="/create" method="POST">
+    <label>Title:</label><br>
+    <input type="text" name="title" required><br><br>
+  
+    <label>Suggestion 1:</label><br>
+    <input type="datetime-local" name="option1" required><br><br>
+  
+    <label>Suggestion 2:</label><br>
+    <input type="datetime-local" name="option2"><br><br>
+  
+    <label>Suggestion 3:</label><br>
+    <input type="datetime-local" name="option3"><br><br>
+  
+    <input type="submit" value="Create Coordination">
+  </form>
+  
+
+</body>
+</html>
