@@ -16,7 +16,7 @@ echo "Waiting for pods to be ready..."
 kubectl wait --for=condition=ready pod --all --timeout=120s
 
 #-----------------------------------------------
-echo "📊 Cluster Status:"
+echo "Cluster Status:"
 kubectl get pods
 kubectl get svc
 
