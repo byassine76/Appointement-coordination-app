@@ -24,4 +24,4 @@ kubectl get svc
 echo "Opening HAProxy service..."
 minikube service haproxy
 
-echo "✅ Deployment complete!"
+echo "Deployment complete!"
