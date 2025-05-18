@@ -37,7 +37,7 @@ app.post('/create', async (req, res) => {
   res.redirect(`/reply/${result.insertedId}`);
 });
 
-//------------------------------------------------------------------------//
+//--------------------------bug  here----------------------------------------------//
 
 const fs = require('fs');
 
@@ -77,7 +77,7 @@ app.get('/reply/:id', async (req, res) => {
 
 
 
-// POST: Submit a reply
+//-----------------------------------------//
 app.post('/reply/:id', async (req, res) => {
   const name = req.body.name;
   const responses = Array.isArray(req.body.responses) ? req.body.responses : [req.body.responses];
@@ -88,7 +88,7 @@ app.post('/reply/:id', async (req, res) => {
   res.redirect(`/results/${req.params.id}`);
 });
 
-// GET: Results page
+//-----------------------------------------//
 app.get('/results/:id', async (req, res) => {
   const doc = await db.collection('appointments').findOne({ _id: new ObjectId(req.params.id) });
   if (!doc) return res.send("Not found");
