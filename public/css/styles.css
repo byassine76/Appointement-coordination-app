@@ -21,4 +21,25 @@ body {
     border-radius: 8px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
   }
+
+.navbar {
+  display: flex;
+  gap: 16px;               
+  padding: 10px 14px;
+  background: #f0f0f5;     
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+  margin-bottom: 20px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+.navbar a:hover {
+  color: #0077cc;       
+}
+
   
